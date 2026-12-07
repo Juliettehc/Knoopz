@@ -35,7 +35,10 @@ const tiles = Array.from({ length: 6 }, (_, i) => img[`insta_${i + 1}`]);
     <div class="wrap hero-inner">
       <span class="eyebrow">{dropName}</span>
       <h1 class="h1">{tx('hero_title') ?? (nl ? 'Statement pieces met vintage knopen' : 'Statement pieces with vintage buttons')}</h1>
-      <a class="btn btn-primary" href={shopHref}>{t(lang, 'home.shopDrop')}</a>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href={shopHref}>{t(lang, 'home.shopDrop')}</a>
+        <a class="btn btn-outline" href={nl ? '/early-access/' : '/en/early-access/'}>{t(lang, 'ea.label')}</a>
+      </div>
     </div>
   </section>
 
@@ -99,6 +102,8 @@ const tiles = Array.from({ length: 6 }, (_, i) => img[`insta_${i + 1}`]);
   .hero-img .eyebrow { color: rgba(255, 255, 255, 0.85); }
   .hero-inner { width: 100%; padding-top: 80px; padding-bottom: 56px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
   .hero-inner .h1 { max-width: 640px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-img .btn-outline { border-color: var(--white); color: var(--white); }
   .stack { display: flex; flex-direction: column; gap: 32px; }
   .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
   .story { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); align-items: center; }
@@ -115,7 +120,7 @@ const tiles = Array.from({ length: 6 }, (_, i) => img[`insta_${i + 1}`]);
     .hero { min-height: 560px; }
     .hero-ph { top: 16px; font-size: 10px; }
     .hero-inner { padding-bottom: 32px; gap: 16px; }
-    .hero-inner .btn { align-self: stretch; }
+    .hero-btns { align-self: stretch; flex-direction: column; }
     .story { grid-template-columns: 1fr; gap: 20px; }
     .insta { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   }

@@ -133,7 +133,7 @@ const labels = {
   // Taalwissel in menu en footer naar dezelfde drop in de andere taal laten wijzen
   if (slug) {
     const otherPath = `${lang === 'en' ? '' : '/en'}/drops/${slug}/${location.search}`;
-    document.querySelectorAll<HTMLAnchorElement>('a[href="/early-access/"], a[href="/en/early-access/"]').forEach((a) => {
+    document.querySelectorAll<HTMLAnchorElement>('a[hreflang][href="/early-access/"], a[hreflang][href="/en/early-access/"]').forEach((a) => {
       const toOther = a.getAttribute('href') === (lang === 'en' ? '/early-access/' : '/en/early-access/');
       a.href = toOther ? otherPath : location.pathname + location.search;
     });
