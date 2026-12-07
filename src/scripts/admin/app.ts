@@ -2513,6 +2513,13 @@ const SHIP_CFG: SitePageCfg = {
         { key: 'ship_product', label: 'Tekst bij "Verzending en retour" (de kosten en een link naar deze pagina komen er automatisch bij)', area: true },
       ],
     },
+    {
+      heading: 'Wasvoorschriften op de productpagina (leeg = kopje niet tonen)',
+      texts: [
+        { key: 'care_pet', label: 'Petten', area: true },
+        { key: 'care_overhemd', label: 'Overhemden', area: true },
+      ],
+    },
   ],
 };
 

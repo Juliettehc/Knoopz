@@ -22,6 +22,7 @@ const main = p.images[0];
 const text = (v: string, fallback: string) => (v && v.trim() ? v : fallback);
 const shipShort = catalog.texts.ship_short?.[lang] ?? '';
 const shipText = catalog.texts.ship_product?.[lang] ?? '';
+const careText = catalog.texts[`care_${p.category}`]?.[lang] ?? '';
 const sh = catalog.shipping;
 // Voorlopig alleen verzending binnen Nederland
 const shipCosts = sh.nl === null ? '' :
@@ -103,6 +104,12 @@ const shipCosts = sh.nl === null ? '' :
           <summary>{t(lang, 'product.button')}</summary>
           {textBlocks(text(p.buttonStory[lang], nl ? `[Herkomst en verhaal van de vintage knoop op ${p.category === 'overhemd' ? 'dit overhemd' : 'deze pet'}.]` : `[Origin and story of the vintage button on this ${p.category === 'overhemd' ? 'shirt' : 'cap'}.]`)).map(({ Tag, cls, html }) => <Tag class={cls} set:html={html} />)}
         </details>
+        {careText && (
+          <details>
+            <summary>{t(lang, 'product.care')}</summary>
+            {textBlocks(careText).map(({ Tag, cls, html }) => <Tag class={cls} set:html={html} />)}
+          </details>
+        )}
         <details>
           <summary>{t(lang, 'product.shipping')}</summary>
           {shipText && textBlocks(shipText).map(({ Tag, cls, html }) => <Tag class={cls} set:html={html} />)}

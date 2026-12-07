@@ -5,10 +5,12 @@
 import Base from '../layouts/Base.astro';
 import EarlyAccessForm from '../components/EarlyAccessForm.astro';
 import { t, routes, type Lang } from '../i18n/ui';
+import { loadCatalog } from '../data/catalog';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const other: Lang = lang === 'nl' ? 'en' : 'nl';
+const { texts } = await loadCatalog();
 const labels = {
   shop: t(lang, 'nav.shop'),
   shopHref: routes.shop[lang],
@@ -27,6 +29,8 @@ const labels = {
   code: t(lang, 'product.code'),
   details: t(lang, 'product.details'),
   button: t(lang, 'product.button'),
+  care: t(lang, 'product.care'),
+  careText: { pet: texts.care_pet?.[lang] ?? '', overhemd: texts.care_overhemd?.[lang] ?? '' },
   placeholder: t(lang, 'price.placeholder'),
   photo: lang === 'nl' ? 'Productfoto' : 'Product photo',
   error: t(lang, 'ea.errServer'),
@@ -174,7 +178,7 @@ const labels = {
           </div>
           ${sold || p.price_cents === null ? `<button type="button" class="btn btn-block" disabled>${esc(L.soldOut)}</button>` : `<button type="button" class="btn btn-dark btn-block" data-add="${esc(p.id)}">${esc(L.add)}</button>`}
           ${tr(p.description_nl, p.description_en) ? `<div class="p-desc">${blocks(tr(p.description_nl, p.description_en))}</div>` : ''}
-          <div class="acc">${acc(L.details, tr(p.details_nl, p.details_en))}${acc(L.button, tr(p.button_story_nl, p.button_story_en))}</div>
+          <div class="acc">${acc(L.details, tr(p.details_nl, p.details_en))}${acc(L.button, tr(p.button_story_nl, p.button_story_en))}${acc(L.care, L.careText[p.category] || null)}</div>
         </div>
       </div>`;
   };
