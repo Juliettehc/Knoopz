@@ -45,7 +45,6 @@ const tiles = Array.from({ length: 6 }, (_, i) => img[`insta_${i + 1}`]);
   <section class="section wrap stack">
     <div class="head-row">
       <h2 class="h2" set:html={rich(dropName)} />
-      <a class="link-line" href={shopHref}>{t(lang, 'home.viewAll')}</a>
     </div>
     <div class="grid">
       {featured.map((p) => <ProductCard lang={lang} product={p} />)}

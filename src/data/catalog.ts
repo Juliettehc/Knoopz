@@ -106,6 +106,17 @@ async function fromSupabase(): Promise<Catalog> {
       images,
     };
   });
+  // Volgorde in de shop: per drop, nieuwste drop bovenaan, losse producten (zonder drop) onderaan.
+  // Binnen een drop: eerst de volgorde uit het beheer, daarna op naam (001, 002, ... op nummer).
+  const dropAge = new Map<string, number>(dropRows.map((d) => [d.id, Date.parse(d.created_at) || 0]));
+  const sortOf = new Map<string, number>(productRows.map((p) => [p.id, p.sort ?? 0]));
+  const age = (p: Product) => (p.dropId ? (dropAge.get(p.dropId) ?? 0) : -Infinity);
+  products.sort(
+    (a, b) =>
+      age(b) - age(a) ||
+      (sortOf.get(a.id) ?? 0) - (sortOf.get(b.id) ?? 0) ||
+      a.name.nl.localeCompare(b.name.nl, 'nl', { numeric: true }),
+  );
   return { drops, products, site, texts, faq, shipping };
 }
 
