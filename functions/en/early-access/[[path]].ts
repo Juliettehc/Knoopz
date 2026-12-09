@@ -1,4 +1,2 @@
-// /en/early-access/ — zie functions/early-access/[[path]].ts
-import { withPopupMeta } from '../../../server/early-access-meta';
-
-export const onRequestGet = withPopupMeta('en');
+// /en/early-access/ staat niet meer op de site: doorsturen naar de Engelse homepage.
+export const onRequestGet = ({ request }: { request: Request }) => Response.redirect(new URL('/en/', request.url).toString(), 302);

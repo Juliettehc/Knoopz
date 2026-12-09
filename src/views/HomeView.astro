@@ -37,7 +37,6 @@ const tiles = Array.from({ length: 6 }, (_, i) => img[`insta_${i + 1}`]);
       <h1 class="h1">{tx('hero_title') ?? (nl ? 'Statement pieces met vintage knopen' : 'Statement pieces with vintage buttons')}</h1>
       <div class="hero-btns">
         <a class="btn btn-primary" href={shopHref}>{t(lang, 'home.shopDrop')}</a>
-        <a class="btn btn-outline" href={nl ? '/early-access/' : '/en/early-access/'}>{t(lang, 'ea.label')}</a>
       </div>
     </div>
   </section>

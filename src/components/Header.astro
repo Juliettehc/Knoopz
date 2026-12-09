@@ -7,7 +7,6 @@ const { lang, alternate } = Astro.props;
 const { drops } = await loadCatalog();
 const nlHref = lang === 'nl' ? Astro.url.pathname : alternate;
 const enHref = lang === 'en' ? Astro.url.pathname : alternate;
-const eaHref = lang === 'en' ? '/en/early-access/' : '/early-access/';
 ---
 <header class="site-header" data-header>
   <div class="hdr wrap">
@@ -26,7 +25,6 @@ const eaHref = lang === 'en' ? '/en/early-access/' : '/early-access/';
         </div>
         <a class="nav-link" href={routes.about[lang]}>{t(lang, 'nav.about')}</a>
         <a class="nav-link" href={routes.contact[lang]}>{t(lang, 'nav.contact')}</a>
-        <a class="nav-link" href={eaHref}>{t(lang, 'ea.label')}</a>
       </nav>
     </div>
 
@@ -66,7 +64,6 @@ const eaHref = lang === 'en' ? '/en/early-access/' : '/early-access/';
     </details>
     <a href={routes.about[lang]}>{t(lang, 'nav.about')}</a>
     <a href={routes.contact[lang]}>{t(lang, 'nav.contact')}</a>
-    <a href={eaHref}>{t(lang, 'ea.label')}</a>
   </nav>
   <div class="mm-foot">
     <div class="mm-lang">
